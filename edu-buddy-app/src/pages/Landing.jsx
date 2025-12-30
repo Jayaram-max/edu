@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/clerk-react'
 import Spline from '@splinetool/react-spline'
+import Snowfall from 'react-snowfall'
 
 export default function Landing() {
   const containerVariants = {
@@ -28,7 +29,19 @@ export default function Landing() {
   ]
 
   return (
-    <div className="bg-background-dark min-h-screen">
+    <div className="bg-background-dark min-h-screen relative">
+      {/* Snowfall Effect */}
+      <Snowfall
+        color="#ffffff"
+        snowflakeCount={100}
+        style={{
+          position: 'fixed',
+          width: '100vw',
+          height: '100vh',
+          zIndex: 1
+        }}
+      />
+      
       {/* Navigation */}
       <motion.header 
         initial={{ opacity: 0, y: -20 }}
@@ -66,7 +79,7 @@ export default function Landing() {
                 <Link to="/dashboard" className="flex cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-5 bg-surface-dark hover:bg-border-dark text-white text-sm font-bold transition-all mr-2">
                   Dashboard
                 </Link>
-                <UserButton afterSignOutUrl="/" />
+                <UserButton />
               </SignedIn>
             </div>
           </div>
